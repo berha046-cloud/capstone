@@ -1,0 +1,73 @@
+Bus/Train/Airplane Reservation System
+Problem Statement
+This project implements a comprehensive reservation management system for transportation services (buses, trains, and airplanes). The system addresses the need for efficient seat inventory management, real-time availability tracking, and streamlined booking operations. Users can create trips, manage seat allocations, make and cancel reservations, search bookings, and generate occupancy and revenue reports.
+Design and Architecture Details
+Key Data Structures
+
+Trip: Represents a transportation service with departure/destination, price, total seats, and a seat map
+Seat: Individual seat with status (available, booked, held) and passenger information
+Reservation: Booking record containing trip ID, passenger details, seat number, and confirmation status
+Itinerary ADT: Collection of all trips in the system
+
+Architecture Overview
+The system is organized into three main modules:
+Trip Management Module
+
+add_trip(): Create new transportation routes
+view_trips(): Display all available trips
+delete_trip(): Remove cancelled trips
+Data persisted in trips.dat
+
+Reservation Management Module
+
+make_res(): Book seats on available trips
+view_res(): Display all reservations
+cancel_res(): Cancel bookings and free seats
+search_res(): Find reservations by passenger name
+Data persisted in reservations.dat
+
+Seat Management Module
+
+show_seats(): Visual representation of seat availability
+book_seat(): Mark seat as booked
+free_seat(): Release booked seats for cancellations
+
+Reporting Module
+
+occupancy_report(): Display seat utilization percentages
+revenue_report(): Calculate total and average revenue
+
+File I/O Strategy
+Binary file format used for fast serialization:
+
+trips.dat: Stores Trip structures and seat maps
+reservations.dat: Stores confirmed and cancelled bookings
+
+Files are loaded at startup and updated after each operation.
+Design Patterns
+
+ADT (Abstract Data Type): Itinerary encapsulates trip collection
+Menu-Driven Interface: User-friendly CLI with clear option routing
+Persistent Storage: Binary files maintain system state across sessions
+Separation of Concerns: Distinct functions for each operation
+
+Pros and Cons of Your Solution
+Strengths ✓
+
+Simple and Clean: Minimal dependencies, easy to understand code
+Persistent Storage: Data survives program termination
+Complete CRUD Operations: Full lifecycle management for trips and reservations
+User-Friendly: Clear menu system and seat visualization
+Reporting Features: Built-in occupancy and revenue analytics
+Efficient: Binary file I/O is faster than text-based storage
+Scalable Structure: Easy to add features like waitlists or socket networking
+
+Weaknesses ✗
+
+No Concurrency Control: Multiple simultaneous users could cause overbooking (race conditions)
+No Network Support: Standalone application only, cannot check availability remotely
+Limited Error Handling: Minimal input validation and error messages
+No Waitlist Implementation: Passengers can't queue for full trips
+No Database: Simple files lack transaction support
+Single-Threaded: Cannot handle parallel booking requests
+No CLI Flags: Data directory and log location are hardcoded
